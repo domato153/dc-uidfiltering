@@ -1,7 +1,7 @@
 ﻿// ==UserScript==
 // @name         DC_UserFilter_Mobile
 // @namespace    http://tampermonkey.net/
-// @version      3.5.8
+// @version      3.5.9
 // @description  유저 필터링, UI 개선, 개인 차단/해제 기능
 // @author       domato153
 // @match        https://gall.dcinside.com/board/*
@@ -16211,6 +16211,12 @@ const ThemeModule = (() => {
         /* The empty ad rail retains an inline negative bottom offset after its ad is hidden. */
         .stickyunit_rail { display: none !important; }
 
+        /* Native headline and reply banner slots can be populated after page startup. */
+        .list_wrap #hdline_ban,
+        .gallview_contents > div:has(> script[src^="https://addc.dcinside.com/NetInsight/js/dcinside/pc/body@reply_"]) {
+            display: none !important;
+        }
+
 
         /* --- 기본 레이아웃 재정의 --- */
         ${__dcufBuildHeaderDrawerVisibilityCss(__dcufDescribeHeaderDrawerVisibilitySelectors())}
@@ -21994,7 +22000,7 @@ init() {
             this._initState = 'initializing';
             this._initPromise = (async () => {
                 this.installDebugApi();
-                this.debugLog('init', 'FilterModule init start', { version: '3.5.8' });
+                this.debugLog('init', 'FilterModule init start', { version: '3.5.9' });
                 const snapshot = await this.loadBootSnapshot();
                 await this.cleanupLegacyManagedBlockConfig(snapshot);
                 await this.reloadSettings(snapshot);
@@ -24515,7 +24521,7 @@ init() {
 
         return {
             reason,
-            version: '3.5.8',
+            version: '3.5.9',
             time: new Date().toISOString(),
             href: location.href,
             heap: getDcufHeapMb(),
@@ -24754,7 +24760,7 @@ init() {
                 }));
             }
         }
-        console.log("[DC Filter+UI] Initializing v3.5.8...");
+        console.log("[DC Filter+UI] Initializing v3.5.9...");
         await MobileConvenienceModule.init();
         __dcufHeaderShellHostAdapter.connect(document);
         __dcufGalleryPageHeadHostAdapter.connect(document);
