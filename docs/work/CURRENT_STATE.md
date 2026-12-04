@@ -2,21 +2,19 @@
 
 ## Current execution
 
-- Active plan: Publish the authorized Mobile 3.5.9 banner fix through the trusted main workflow. PC remains at 2.0.1.
+- Active plan: Mobile 3.5.9 is published and verified. Retain the public release as the baseline for installed-use feedback. PC remains at 2.0.1.
 - Workspace path: `.` (private prompt supplies exact worktree). Preserve debug.log unread/unstaged.
-- Active stage: `stable-closeout`; next action `mobile-359-official-publication`.
-- Source state: Source checkpoint base HEAD `443c9761b06cb8bd72284ab8ea1e386aea85a9c6` on `codex/ui-port-boundary`. The official Mobile 3.5.8 tag and Mobile branch matched when publication preparation began.
+- Active stage: `stable-closeout`; next action `mobile-359-installed-feedback`.
+- Source state: Source checkpoint base HEAD `ecf7acf58be42b6961d91236ccf40ee61e2207fb` on `codex/ui-port-boundary`. The `mobile-v3.5.9` tag and `Mobile` reached `643bc79d0d90d928dae211ce12711ba3d222365a`. Official `main` reached `7fa459832741f8eabdfa8eaa7438d170f3b25446` with the mobile version links and unchanged PC script bytes.
 - Candidate fingerprint: `810c61f8478e65011f02cafa613cc4f9fba4b0961c3f1b50e6226eb4d5e397ad`
-- Current stage receipt: `verification/receipts/2026-11-10-stable-357-publication.json` SHA-256 `A8936B33B8E617A20063301277C8E72B6DFC5A6D0E2195F6F698AEFD618A99F8`.
+- Current stage receipt: `verification/receipts/2026-12-04-stable-359-publication.json` SHA-256 `6976A611E6F4396A049811E3C3B824F6FF64459B943E85C4754B95CB015248C9`.
 - Current artifact: Mobile 3.5.9 C4EF90AB979C73644E28D252C164E19266F96A55268DE4911A66F30719079335 and PC 2.0.1 79496F269741C99D77B7C2581F35EBA16D2769AD59A7091DE965808F0B265954. The guarded Chrome Testbed passed both banner cases. A GET/HEAD-only public gallery probe at 980px injected the exact 3.5.9 bytes using a GM shim and confirmed both ads hidden while paging, search, the article and comments remained visible.
-- Current scroll fix evidence: Injected Mobile builds and a GM shim in Chrome 157 on the public comic_new6 list and article reduced the extra 337px and 400px scroll tails to zero. Earlier installed extension evidence is tied to the previous Mobile hash.
-- Current popup handoff checks: Chrome 157 measured both settings and quick-block at opacity 0.086 after 50ms. Guarded desktop preview tests exercised unchanged outer size, rapid title handoff on a retained node, aborted requests, content scroll reset, hover exit and viewport containment. Touch preview and PC quick-block/settings paths passed their scoped checks.
-- Current scoped checks: Guarded Mobile and PC builds passed quick-block and settings-shortcut coverage. The scoped Mobile checks cover pointer preview, native comment pickers including reduced motion, article action fixtures and the narrow general-gallery rank window. Public comic_new6 on Chrome 157 with the injected Mobile build and GM shim verified opening and closing the original door/info/rank and actual rank paging at 980 and 390px, plus textcon entry. Two older drawer tests hit the same header interception before opening on the previous and current candidates. The public author click reached the native POST lookup, which was blocked by the probe. No account or live vote was submitted.
+- Historical coverage: The 3.5.8 checkpoint retains prior scroll, popup, preview, shortcut, native drawer and picker evidence. Its installed-extension results bind earlier Mobile bytes.
 - Reviewable proposal: Adopted site/index/README and real examples are official. Nickname-fixed writer image is published on main/Mobile and Pages;public hash matches. Latest filename/version policy preserves single-digit components1.9.9→2.0.0.
-- Local-only state: `LOCAL_ONLY_EVIDENCE`. artifacts/mobile-357-published has official receipt and public readback; testbed/artifacts/stable-357-canary binds startup evidence.
+- Local-only state: `LOCAL_ONLY_EVIDENCE`. `artifacts/mobile-359-public-canary.json` records scoped ad checks and `testbed/artifacts/mobile-359-banner-testbed.json` binds the fixture checks to the published bytes.
 - Accepted baseline: Actual adopted memo/current v7 detail,pale paired-ink dark buttons,theme accents,inline services/categories and list-only unified plate/original scroll direction. Writer two independent media/HTML and font/link rows;phone nickname uses2 columns/readonly44px reserve. PC keeps native host layout.
-- Last current audit: UNKNOWN for formal candidate acceptance. The earlier official publication remains independently verified.
-- Blockers: Official publication requires the exact source checkpoint CI and the GitHub `mobile-release` environment approval.
+- Last current audit: UNKNOWN for broad formal acceptance. The Mobile 3.5.9 official publication is independently verified.
+- Blockers: None for the Mobile 3.5.9 publication.
 - Pending live checks: Popup animation timing and preview tracking in the installed user environment remain to be confirmed.
 
 ```dcuf-current-artifacts

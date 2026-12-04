@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "PUBLISHED",
+  "sourceSha": "ecf7acf58be42b6961d91236ccf40ee61e2207fb",
+  "mainCommit": "7fa459832741f8eabdfa8eaa7438d170f3b25446",
+  "mobileCommit": "643bc79d0d90d928dae211ce12711ba3d222365a",
+  "tag": "mobile-v3.5.9",
+  "mobile": {
+    "version": "3.5.9",
+    "sha256": "C4EF90AB979C73644E28D252C164E19266F96A55268DE4911A66F30719079335"
+  },
+  "pc": {
+    "version": "2.0.1",
+    "sha256": "79496F269741C99D77B7C2581F35EBA16D2769AD59A7091DE965808F0B265954"
+  },
+  "releaseUrl": "https://github.com/domato153/dc-uidfiltering/releases/tag/mobile-v3.5.9",
+  "workflow": {
+    "runId": 47279636394,
+    "conclusion": "success",
+    "trustedMain": "a742588f70e4841c50122878982cf35846554b81",
+    "environment": "mobile-release"
+  },
+  "checkpoint": {
+    "runId": 47279408552,
+    "sourceSha": "ecf7acf58be42b6961d91236ccf40ee61e2207fb",
+    "conclusion": "success"
+  },
+  "canary": {
+    "status": "PASS",
+    "artifactSha256": "C4EF90AB979C73644E28D252C164E19266F96A55268DE4911A66F30719079335",
+    "observations": 2,
+    "scope": "Exact 3.5.9 in fresh Chrome contexts at 980px with a GM shim and GET/HEAD only. Public list and article ad slots were present and hidden. Paging, search, post text and comments were visible."
+  },
+  "focusedContract": {
+    "passed": 2
+  },
+  "publicReadback": {
+    "status": "PASS",
+    "scope": "GitHub canonical and versioned userscripts, stable Release assets and SHA256SUMS.txt, official tag and Mobile head equality, published patch notes, README mirrors and main version label. The official PC hashes equal the pre-release hashes."
+  }
+}
