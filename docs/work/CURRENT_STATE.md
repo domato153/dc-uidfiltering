@@ -2,13 +2,13 @@
 
 ## Current execution
 
-- Active plan: Checkpoint the two mobile ad suppression rules and their 3.5.8 development build. Official publication needs a new mobile version because the 3.5.8 tag already exists.
+- Active plan: Publish the authorized Mobile 3.5.9 banner fix through the trusted main workflow. PC remains at 2.0.1.
 - Workspace path: `.` (private prompt supplies exact worktree). Preserve debug.log unread/unstaged.
-- Active stage: `stable-closeout`; next action `mobile-banner-release-version`.
-- Source state: Source checkpoint base HEAD `f543f14573f00d7a530dd6c98a8c4f2c5e69bb5b` on `codex/ui-port-boundary`. The official `Mobile` head and tag `mobile-v3.5.8` both resolved to `e25b5756a42ad771c7576df5b2c472bd005c0121` during the banner checkpoint.
-- Candidate fingerprint: `f461935d3a19058b762a0a9d69563f3c6c936cec5e1ac8227648698f4ee08be8`
+- Active stage: `stable-closeout`; next action `mobile-359-official-publication`.
+- Source state: Source checkpoint base HEAD `443c9761b06cb8bd72284ab8ea1e386aea85a9c6` on `codex/ui-port-boundary`. The official Mobile 3.5.8 tag and Mobile branch matched when publication preparation began.
+- Candidate fingerprint: `810c61f8478e65011f02cafa613cc4f9fba4b0961c3f1b50e6226eb4d5e397ad`
 - Current stage receipt: `verification/receipts/2026-11-10-stable-357-publication.json` SHA-256 `A8936B33B8E617A20063301277C8E72B6DFC5A6D0E2195F6F698AEFD618A99F8`.
-- Current artifact: Development Mobile 3.5.8 9B11D52256C17F69736ABA98C8E95A9E1342F939688F6E9C89B82A87DBD9AD39 and development PC 2.0.1 79496F269741C99D77B7C2581F35EBA16D2769AD59A7091DE965808F0B265954. Both banner regressions passed in guarded Chrome Testbed. Earlier installed-extension evidence applies to earlier Mobile bytes.
+- Current artifact: Mobile 3.5.9 C4EF90AB979C73644E28D252C164E19266F96A55268DE4911A66F30719079335 and PC 2.0.1 79496F269741C99D77B7C2581F35EBA16D2769AD59A7091DE965808F0B265954. The guarded Chrome Testbed passed both banner cases. A GET/HEAD-only public gallery probe at 980px injected the exact 3.5.9 bytes using a GM shim and confirmed both ads hidden while paging, search, the article and comments remained visible.
 - Current scroll fix evidence: Injected Mobile builds and a GM shim in Chrome 157 on the public comic_new6 list and article reduced the extra 337px and 400px scroll tails to zero. Earlier installed extension evidence is tied to the previous Mobile hash.
 - Current popup handoff checks: Chrome 157 measured both settings and quick-block at opacity 0.086 after 50ms. Guarded desktop preview tests exercised unchanged outer size, rapid title handoff on a retained node, aborted requests, content scroll reset, hover exit and viewport containment. Touch preview and PC quick-block/settings paths passed their scoped checks.
 - Current scoped checks: Guarded Mobile and PC builds passed quick-block and settings-shortcut coverage. The scoped Mobile checks cover pointer preview, native comment pickers including reduced motion, article action fixtures and the narrow general-gallery rank window. Public comic_new6 on Chrome 157 with the injected Mobile build and GM shim verified opening and closing the original door/info/rank and actual rank paging at 980 and 390px, plus textcon entry. Two older drawer tests hit the same header interception before opening on the previous and current candidates. The public author click reached the native POST lookup, which was blocked by the probe. No account or live vote was submitted.
@@ -16,11 +16,11 @@
 - Local-only state: `LOCAL_ONLY_EVIDENCE`. artifacts/mobile-357-published has official receipt and public readback; testbed/artifacts/stable-357-canary binds startup evidence.
 - Accepted baseline: Actual adopted memo/current v7 detail,pale paired-ink dark buttons,theme accents,inline services/categories and list-only unified plate/original scroll direction. Writer two independent media/HTML and font/link rows;phone nickname uses2 columns/readonly44px reserve. PC keeps native host layout.
 - Last current audit: UNKNOWN for formal candidate acceptance. The earlier official publication remains independently verified.
-- Blockers: A version change and the `mobile-release` environment approval are required for official publication of the banner fix.
+- Blockers: Official publication requires the exact source checkpoint CI and the GitHub `mobile-release` environment approval.
 - Pending live checks: Popup animation timing and preview tracking in the installed user environment remain to be confirmed.
 
 ```dcuf-current-artifacts
-{"schemaVersion":1,"mobile":{"sha256":"9B11D52256C17F69736ABA98C8E95A9E1342F939688F6E9C89B82A87DBD9AD39"},"pc":{"sha256":"79496F269741C99D77B7C2581F35EBA16D2769AD59A7091DE965808F0B265954"}}
+{"schemaVersion":1,"mobile":{"sha256":"C4EF90AB979C73644E28D252C164E19266F96A55268DE4911A66F30719079335"},"pc":{"sha256":"79496F269741C99D77B7C2581F35EBA16D2769AD59A7091DE965808F0B265954"}}
 ```
 
 ## Pending real-use feedback —2026-11-03

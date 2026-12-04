@@ -1,13 +1,13 @@
-# Next: version the mobile banner fix for official publication
+# Next: publish Mobile 3.5.9
 
 - Task ID: `stable-closeout`
-- Bounded slice: `mobile-banner-release-version`
-- Objective: Obtain authorization for the next mobile version and bind its exact build for publication.
-- Why next: The current banner fix was built at development version 3.5.8, whose official tag is already published.
-- Scope: Mobile only. Follow the trusted main workflow and required environment approval.
-- Expected transition: Once the version is authorized, fresh-check source and official refs, then build and validate that exact artifact.
-- Stop/replan: A version change requires explicit authorization.
+- Bounded slice: `mobile-359-official-publication`
+- Objective: Publish the authorized Mobile 3.5.9 banner fix and verify the canonical userscript and Release checksum.
+- Why next: The 3.5.9 build passed the scoped Testbed and public-page ad checks.
+- Scope: Mobile only. Preserve the published PC 2.0.1 bytes. Use the trusted main workflow and its environment approval.
+- Expected transition: Qualify the exact checkpoint CI, recheck official refs and dispatch the source-bound workflow.
+- Stop/replan: Ref drift, a changed artifact or a failed check invalidates publication preparation.
 
 ```dcuf-next-action
-{"id":"mobile-banner-release-version","stageId":"stable-closeout","requiredDependencies":[{"id":"governing-policy","path":"AGENTS.md","mode":"LIVE","sha256":null},{"id":"current-authorization","path":"docs/work/CURRENT_STATE.md","mode":"LIVE","sha256":null},{"id":"versions","path":"build/targets.json","mode":"LIVE","sha256":null}],"requiredDecisions":["fresh-version"],"decisions":[{"id":"fresh-version","status":"ADOPTED","source":"docs/work/CURRENT_STATE.md","boundary":"The existing published version is immutable. A new version requires explicit authorization."}],"hazards":[{"id":"stale-release-evidence","effect":"Earlier extension evidence names the pre-fix artifact; bind release validation to the exact new artifact.","status":"ACTIVE"}],"localEvidence":[],"qualificationScope":"CONTINUITY_ONLY","workSuccessCertified":false}
+{"id":"mobile-359-official-publication","stageId":"stable-closeout","requiredDependencies":[{"id":"governing-policy","path":"AGENTS.md","mode":"LIVE","sha256":null},{"id":"current-authorization","path":"docs/work/CURRENT_STATE.md","mode":"LIVE","sha256":null},{"id":"versions","path":"build/targets.json","mode":"LIVE","sha256":null}],"requiredDecisions":["mobile-359-only"],"decisions":[{"id":"mobile-359-only","status":"ADOPTED","source":"docs/work/CURRENT_STATE.md","boundary":"Publish Mobile 3.5.9 and retain PC 2.0.1."}],"hazards":[{"id":"stale-release-evidence","effect":"Use the exact 3.5.9 evidence and recheck the expected official ref heads before dispatch.","status":"ACTIVE"}],"localEvidence":[],"qualificationScope":"CONTINUITY_ONLY","workSuccessCertified":false}
 ```
