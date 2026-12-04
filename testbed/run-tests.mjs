@@ -4356,6 +4356,44 @@ mobileTest('article right_wing ad container is removed', 'functional', async ({ 
     } finally { await session.close(); }
 });
 
+mobileTest('native banner slots: late list headline leaves paging and search visible', 'functional', async ({ browser, server }) => {
+    const session = await createTestPage(browser, server.baseUrl, { storage: noStatsStorage, viewport: { width: 980, height: 2306 } });
+    try {
+        await session.goto('/board/lists?id=test');
+        await session.page.evaluate(() => {
+            const ad = document.createElement('div');
+            ad.id = 'hdline_ban';
+            ad.style.cssText = 'display:block;position:absolute;right:0;bottom:8px;width:300px;height:60px';
+            document.querySelector('#top').prepend(ad);
+        });
+        assert.equal(await session.page.locator('#hdline_ban').evaluate(node => getComputedStyle(node).display), 'none');
+        assert.equal(await session.page.locator('.bottom_paging_box').isVisible(), true);
+        assert.equal(await session.page.locator('form[name="frmSearch"] input[name="search_keyword"]').isVisible(), true);
+        assertNoRuntimeErrors(await getMetrics(session.page), session.consoleErrors);
+    } finally { await session.close(); }
+});
+
+mobileTest('native banner slots: article footer wrapper collapses while post and comments remain', 'functional', async ({ browser, server }) => {
+    const session = await createTestPage(browser, server.baseUrl, { storage: noStatsStorage, viewport: { width: 980, height: 2306 } });
+    try {
+        await session.goto('/board/view?id=test&no=1001&live-shape=1');
+        await session.page.evaluate(() => {
+            const article = document.querySelector('.gallview_contents');
+            const ad = document.createElement('div');
+            ad.id = 'fixture-reply-banner';
+            ad.style.cssText = 'width:100%;overflow:hidden;text-align:center;margin-top:10px';
+            // An inert script keeps the production src signature without a network request.
+            ad.innerHTML = '<script type="text/plain" src="https://addc.dcinside.com/NetInsight/js/dcinside/pc/body@reply_hobby"></script><a href="#"><img width="640" height="100" alt="ad"></a>';
+            article.append(ad);
+        });
+        assert.equal(await session.page.locator('#fixture-reply-banner').evaluate(node => getComputedStyle(node).display), 'none');
+        assert.equal(await session.page.locator('#fixture-reply-banner').boundingBox(), null);
+        assert.equal(await session.page.locator('.gallview_contents > .inner').isVisible(), true);
+        assert.equal(await session.page.locator('#comment_wrap_1').isVisible(), true);
+        assertNoRuntimeErrors(await getMetrics(session.page), session.consoleErrors);
+    } finally { await session.close(); }
+});
+
 mobileTest('article adsbygoogle wrapper is removed without a residual gap', 'functional', async ({ browser, server }) => {
     const session = await createTestPage(browser, server.baseUrl, { storage: noStatsStorage });
     try {

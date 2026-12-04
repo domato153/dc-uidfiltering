@@ -64,6 +64,12 @@
         /* The empty ad rail retains an inline negative bottom offset after its ad is hidden. */
         .stickyunit_rail { display: none !important; }
 
+        /* Native headline and reply banner slots can be populated after page startup. */
+        .list_wrap #hdline_ban,
+        .gallview_contents > div:has(> script[src^="https://addc.dcinside.com/NetInsight/js/dcinside/pc/body@reply_"]) {
+            display: none !important;
+        }
+
 
         /* --- 기본 레이아웃 재정의 --- */
         ${__dcufBuildHeaderDrawerVisibilityCss(__dcufDescribeHeaderDrawerVisibilitySelectors())}

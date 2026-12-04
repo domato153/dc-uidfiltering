@@ -1,13 +1,13 @@
-# Next: user review of Mobile 3.5.8
+# Next: version the mobile banner fix for official publication
 
 - Task ID: `stable-closeout`
-- Bounded slice: `mobile-358-user-review`
-- Objective: Wait for user confirmation after testing `Dc_UserFilter_Mobile_v3.5.8.user.js`.
-- Why next: The earlier stable workflow was cancelled before publication. The user requested a local test of the list and article scroll fix first.
-- Scope: Keep the corrected candidate and its notes locally; preserve the verified Mobile 3.5.7 public baseline.
-- Expected transition: After confirmation, fresh-check the source, release scope, refs, artifact hash and validation, then continue the stable workflow for the corrected candidate.
-- Stop/replan: Do not dispatch or publish before the user confirms.
+- Bounded slice: `mobile-banner-release-version`
+- Objective: Obtain authorization for the next mobile version and bind its exact build for publication.
+- Why next: The current banner fix was built at development version 3.5.8, whose official tag is already published.
+- Scope: Mobile only. Follow the trusted main workflow and required environment approval.
+- Expected transition: Once the version is authorized, fresh-check source and official refs, then build and validate that exact artifact.
+- Stop/replan: A version change requires explicit authorization.
 
 ```dcuf-next-action
-{"id":"mobile-358-user-review","stageId":"stable-closeout","requiredDependencies":[{"id":"governing-policy","path":"AGENTS.md","mode":"LIVE","sha256":null},{"id":"current-authorization","path":"docs/work/CURRENT_STATE.md","mode":"LIVE","sha256":null},{"id":"publication-receipt","path":"verification/receipts/2026-11-10-stable-357-publication.json","mode":"FROZEN","sha256":"a8936b33b8e617a20063301277c8e72b6dfc5a6d0e2195f6f698aefd618a99f8"}],"requiredDecisions":["local-review-first"],"decisions":[{"id":"local-review-first","status":"ADOPTED","source":"docs/work/CURRENT_STATE.md","boundary":"Stable publication waits for the user's confirmation of the corrected local build."}],"hazards":[{"id":"stale-release-evidence","effect":"Earlier extension and workflow evidence names the pre-fix artifact; rebind publication validation to the corrected artifact.","status":"ACTIVE"}],"localEvidence":[],"qualificationScope":"CONTINUITY_ONLY","workSuccessCertified":false}
+{"id":"mobile-banner-release-version","stageId":"stable-closeout","requiredDependencies":[{"id":"governing-policy","path":"AGENTS.md","mode":"LIVE","sha256":null},{"id":"current-authorization","path":"docs/work/CURRENT_STATE.md","mode":"LIVE","sha256":null},{"id":"versions","path":"build/targets.json","mode":"LIVE","sha256":null}],"requiredDecisions":["fresh-version"],"decisions":[{"id":"fresh-version","status":"ADOPTED","source":"docs/work/CURRENT_STATE.md","boundary":"The existing published version is immutable. A new version requires explicit authorization."}],"hazards":[{"id":"stale-release-evidence","effect":"Earlier extension evidence names the pre-fix artifact; bind release validation to the exact new artifact.","status":"ACTIVE"}],"localEvidence":[],"qualificationScope":"CONTINUITY_ONLY","workSuccessCertified":false}
 ```
